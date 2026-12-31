@@ -1,0 +1,368 @@
+[
+ {
+  "title": "Kitchen Remodeling",
+  "url": "/services/kitchen-remodeling/",
+  "desc": "Layouts, cabinets, worktops and lighting planned as one working kitchen.",
+  "section": "Services"
+ },
+ {
+  "title": "Kitchen Renovation",
+  "url": "/services/kitchen-renovation/",
+  "desc": "Refresh or rework your kitchen with a clear scope and sensible priorities.",
+  "section": "Services"
+ },
+ {
+  "title": "Kitchen Cabinets",
+  "url": "/services/kitchen-cabinets/",
+  "desc": "Cabinet styles, storage planning, materials and fitting considerations.",
+  "section": "Services"
+ },
+ {
+  "title": "Kitchen Countertops",
+  "url": "/services/kitchen-countertops/",
+  "desc": "Worktop materials, edges, care and what to compare before you choose.",
+  "section": "Services"
+ },
+ {
+  "title": "Kitchen Flooring",
+  "url": "/services/kitchen-flooring/",
+  "desc": "Durable, water-aware flooring options for busy kitchens.",
+  "section": "Services"
+ },
+ {
+  "title": "Kitchen Design",
+  "url": "/services/kitchen-design/",
+  "desc": "Layouts, colour, lighting and storage ideas that make cooking easier.",
+  "section": "Services"
+ },
+ {
+  "title": "Bathroom Remodeling",
+  "url": "/services/bathroom-remodeling/",
+  "desc": "Complete bathroom transformations, from layout to finishing touches.",
+  "section": "Services"
+ },
+ {
+  "title": "Bathroom Renovation",
+  "url": "/services/bathroom-renovation/",
+  "desc": "Practical renovation routes for tired, small or dated bathrooms.",
+  "section": "Services"
+ },
+ {
+  "title": "Walk-in Showers",
+  "url": "/services/walk-in-showers/",
+  "desc": "Step-free shower planning, drainage, screens and slip-aware finishes.",
+  "section": "Services"
+ },
+ {
+  "title": "Bathtub Installation",
+  "url": "/services/bathtub-installation/",
+  "desc": "Freestanding, inset and shower-bath options explained clearly.",
+  "section": "Services"
+ },
+ {
+  "title": "Bathroom Flooring",
+  "url": "/services/bathroom-flooring/",
+  "desc": "Tile, vinyl and stone-effect floors that handle moisture well.",
+  "section": "Services"
+ },
+ {
+  "title": "Bathroom Vanities",
+  "url": "/services/bathroom-vanities/",
+  "desc": "Vanity sizes, basins, storage and countertop combinations.",
+  "section": "Services"
+ },
+ {
+  "title": "Flooring Installation",
+  "url": "/services/flooring-installation/",
+  "desc": "Subfloor checks, fitting methods and finishing details that matter.",
+  "section": "Services"
+ },
+ {
+  "title": "Hardwood Flooring",
+  "url": "/services/hardwood-flooring/",
+  "desc": "Solid and engineered wood, grades, finishes and everyday care.",
+  "section": "Services"
+ },
+ {
+  "title": "Tile Flooring",
+  "url": "/services/tile-flooring/",
+  "desc": "Porcelain, ceramic and natural stone tile for floors that last.",
+  "section": "Services"
+ },
+ {
+  "title": "Cabinet Installation",
+  "url": "/services/cabinet-installation/",
+  "desc": "Measured, level and secure cabinet fitting, explained step by step.",
+  "section": "Services"
+ },
+ {
+  "title": "Interior Doors",
+  "url": "/services/interior-doors/",
+  "desc": "Door styles, materials, hardware and sound and light considerations.",
+  "section": "Services"
+ },
+ {
+  "title": "Window Replacement",
+  "url": "/services/window-replacement/",
+  "desc": "Frames, glazing, energy performance and installation checks.",
+  "section": "Services"
+ },
+ {
+  "title": "Roof Inspection",
+  "url": "/services/roof-inspection/",
+  "desc": "What a careful roof inspection covers, inside and outside the home.",
+  "section": "Services"
+ },
+ {
+  "title": "Window Installation",
+  "url": "/services/window-installation/",
+  "desc": "Survey, fitting, sealing and aftercare for new windows.",
+  "section": "Services"
+ },
+ {
+  "title": "Door Replacement",
+  "url": "/services/door-replacement/",
+  "desc": "Front, back and patio door options, security and weather sealing.",
+  "section": "Services"
+ },
+ {
+  "title": "Sunrooms",
+  "url": "/services/sunrooms/",
+  "desc": "Light-filled extra rooms, glazing choices and year-round comfort.",
+  "section": "Services"
+ },
+ {
+  "title": "Home Additions",
+  "url": "/services/home-additions/",
+  "desc": "Extensions and added rooms, from first sketch to approvals.",
+  "section": "Services"
+ },
+ {
+  "title": "Exterior Renovation",
+  "url": "/services/exterior-renovation/",
+  "desc": "Kerb appeal, cladding, roofing, windows and outdoor living.",
+  "section": "Services"
+ },
+ {
+  "title": "Flooring",
+  "url": "/services/flooring/",
+  "desc": "Compare wood, tile, laminate, vinyl and carpet for every room.",
+  "section": "Services"
+ },
+ {
+  "title": "Cabinets",
+  "url": "/services/cabinets/",
+  "desc": "Kitchen, bathroom and storage cabinetry, planned around your space.",
+  "section": "Services"
+ },
+ {
+  "title": "Doors",
+  "url": "/services/doors/",
+  "desc": "Interior, exterior and patio doors in styles that suit your home.",
+  "section": "Services"
+ },
+ {
+  "title": "Windows",
+  "url": "/services/windows/",
+  "desc": "Window styles, glazing and frames for light, warmth and quiet.",
+  "section": "Services"
+ },
+ {
+  "title": "Home Renovation",
+  "url": "/services/home-renovation/",
+  "desc": "Whole-home renovation planning, sequencing and budget control.",
+  "section": "Services"
+ },
+ {
+  "title": "Kitchen Transformations",
+  "url": "/projects/kitchen-transformations/",
+  "desc": "Concept kitchen transformations that show layout and finish changes.",
+  "section": "Projects"
+ },
+ {
+  "title": "Bathroom Transformations",
+  "url": "/projects/bathroom-transformations/",
+  "desc": "Concept bathroom transformations, from dated to calm and practical.",
+  "section": "Projects"
+ },
+ {
+  "title": "Flooring Projects",
+  "url": "/projects/flooring-projects/",
+  "desc": "Flooring concept projects across wood, tile and modern finishes.",
+  "section": "Projects"
+ },
+ {
+  "title": "Cabinet Projects",
+  "url": "/projects/cabinet-projects/",
+  "desc": "Cabinetry concepts for kitchens, bathrooms and storage walls.",
+  "section": "Projects"
+ },
+ {
+  "title": "Door & Window Projects",
+  "url": "/projects/door-window-projects/",
+  "desc": "Door and window concepts that change light, access and kerb appeal.",
+  "section": "Projects"
+ },
+ {
+  "title": "Exterior Renovations",
+  "url": "/projects/exterior-renovations/",
+  "desc": "Exterior concept renovations, from facade refresh to extension.",
+  "section": "Projects"
+ },
+ {
+  "title": "Before & After Gallery",
+  "url": "/projects/before-after-gallery/",
+  "desc": "Clearly labelled concept before and after inspiration.",
+  "section": "Projects"
+ },
+ {
+  "title": "Kitchen Ideas",
+  "url": "/ideas/kitchen-ideas/",
+  "desc": "Colour, layout, cabinet and lighting ideas for kitchens of every size.",
+  "section": "Ideas"
+ },
+ {
+  "title": "Bathroom Ideas",
+  "url": "/ideas/bathroom-ideas/",
+  "desc": "Calm, practical bathroom ideas for small rooms and family spaces.",
+  "section": "Ideas"
+ },
+ {
+  "title": "Living Room Ideas",
+  "url": "/ideas/living-room-ideas/",
+  "desc": "Layouts, lighting, flooring and storage ideas for living rooms.",
+  "section": "Ideas"
+ },
+ {
+  "title": "Flooring Ideas",
+  "url": "/ideas/flooring-ideas/",
+  "desc": "Patterns, tones and materials to lift every room from the ground up.",
+  "section": "Ideas"
+ },
+ {
+  "title": "Cabinet Design Ideas",
+  "url": "/ideas/cabinet-design-ideas/",
+  "desc": "Shaker, slab, handleless and open storage cabinet inspiration.",
+  "section": "Ideas"
+ },
+ {
+  "title": "Home Exterior Ideas",
+  "url": "/ideas/home-exterior-ideas/",
+  "desc": "Facade, garden, door and window ideas for stronger kerb appeal.",
+  "section": "Ideas"
+ },
+ {
+  "title": "Small Home Improvement Ideas",
+  "url": "/ideas/small-home-improvement-ideas/",
+  "desc": "High-impact improvements for compact homes and tight budgets.",
+  "section": "Ideas"
+ },
+ {
+  "title": "Kitchen Remodeling Costs",
+  "url": "/guides/kitchen-remodeling-costs/",
+  "desc": "What drives kitchen remodeling cost, and how to compare quotes fairly.",
+  "section": "Guides"
+ },
+ {
+  "title": "Bathroom Remodeling Costs",
+  "url": "/guides/bathroom-remodeling-costs/",
+  "desc": "The cost drivers behind bathroom renovation, without invented prices.",
+  "section": "Guides"
+ },
+ {
+  "title": "Flooring Installation Costs",
+  "url": "/guides/flooring-installation-costs/",
+  "desc": "Material, preparation and fitting factors that shape flooring cost.",
+  "section": "Guides"
+ },
+ {
+  "title": "Cabinet Replacement Costs",
+  "url": "/guides/cabinet-replacement-costs/",
+  "desc": "Stock, semi-custom and custom cabinetry cost factors compared.",
+  "section": "Guides"
+ },
+ {
+  "title": "Window Replacement Costs",
+  "url": "/guides/window-replacement-costs/",
+  "desc": "Frame, glazing, size and fitting factors behind window cost.",
+  "section": "Guides"
+ },
+ {
+  "title": "Door Installation Costs",
+  "url": "/guides/door-installation-costs/",
+  "desc": "Door material, hardware and fitting factors that affect total cost.",
+  "section": "Guides"
+ },
+ {
+  "title": "Home Renovation Planning",
+  "url": "/guides/home-renovation-planning/",
+  "desc": "A calm, sequenced plan for scope, budget, trades and timelines.",
+  "section": "Guides"
+ },
+ {
+  "title": "Homeowner Checklists",
+  "url": "/guides/homeowner-checklists/",
+  "desc": "Printable-style checklists for planning, quotes and project days.",
+  "section": "Guides"
+ },
+ {
+  "title": "How Much Does Kitchen Remodeling Cost?",
+  "url": "/blog/kitchen-remodeling-cost-guide/",
+  "desc": "Scope, cabinets, worktops, services and finishes: the real cost drivers, and how to get comparable quotes.",
+  "section": "Costs & Guides"
+ },
+ {
+  "title": "What Does Bathroom Renovation Cost?",
+  "url": "/blog/bathroom-renovation-cost-guide/",
+  "desc": "Layout changes, plumbing, tiling and fixtures explained, so quotes are easier to judge.",
+  "section": "Costs & Guides"
+ },
+ {
+  "title": "How to Choose the Right Flooring",
+  "url": "/blog/how-to-choose-the-right-flooring/",
+  "desc": "Room use, moisture, comfort, maintenance and budget, matched to the right floor.",
+  "section": "Flooring"
+ },
+ {
+  "title": "What Should You Know Before Replacing Windows?",
+  "url": "/blog/before-replacing-windows/",
+  "desc": "Frames, glazing, ventilation, fitting and guarantees to check before you sign.",
+  "section": "Windows"
+ },
+ {
+  "title": "First-Time Homebuyer Roof Inspection Guide: What to Check",
+  "url": "/blog/first-time-homebuyer-roof-inspection-guide/",
+  "desc": "Shingles, flashing, gutters, attic signs and the questions to ask before you buy.",
+  "section": "Home Maintenance"
+ },
+ {
+  "title": "Kitchen Layouts That Make Cooking Easier",
+  "url": "/blog/kitchen-layouts-that-make-cooking-easier/",
+  "desc": "Work zones, storage and clearances that turn a pretty kitchen into a practical one.",
+  "section": "Kitchen"
+ },
+ {
+  "title": "Small Bathroom Ideas With Big Impact",
+  "url": "/blog/small-bathroom-ideas-big-impact/",
+  "desc": "Vanities, mirrors, lighting and tile choices that make small bathrooms feel larger.",
+  "section": "Bathroom"
+ },
+ {
+  "title": "Flooring Trends That Still Work in Real Homes",
+  "url": "/blog/flooring-trends-real-homes/",
+  "desc": "Warm wood tones, large tiles and practical patterns, judged by daily life.",
+  "section": "Design Inspiration"
+ },
+ {
+  "title": "A Calm Home Renovation Timeline, Step by Step",
+  "url": "/blog/home-renovation-timeline/",
+  "desc": "From first measurements to final snagging, in an order that avoids rework.",
+  "section": "Remodeling"
+ },
+ {
+  "title": "Doors and Windows: Small Changes, Better Light",
+  "url": "/blog/doors-windows-better-light/",
+  "desc": "Glazed doors, larger panes and hardware updates that brighten a home.",
+  "section": "Design Inspiration"
+ }
+]

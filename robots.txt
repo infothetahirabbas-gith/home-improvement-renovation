@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://home-improvement-renovation.vercel.app/sitemap.xml
