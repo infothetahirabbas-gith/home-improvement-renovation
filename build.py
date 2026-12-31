@@ -351,6 +351,7 @@ def main():
     shutil.rmtree(os.path.join(ROOT,"404"),ignore_errors=True)
     open(os.path.join(ROOT,"vercel.json"),"w").write(json.dumps({"cleanUrls":True,"trailingSlash":True,"headers":[{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]}]},indent=1))
     open(os.path.join(ROOT,"README.md"),"w").write(f"# {BRAND}\n\nPremium home improvement and renovation website: services, concept transformations, ideas, cost and planning guides, search and quote enquiry.\n\n- Live: {BASE}\n- Build: `python3 build.py` (static site, no dependencies)\n- Rules: no fabricated prices, ratings, testimonials, certifications or completed projects; concept imagery labelled; em dash count 0.\n- Pending owner inputs: final brand/domain, verified contact inbox, GA4, Search Console, CMS/newsletter provider.\n")
+    os.makedirs(os.path.join(ROOT,"docs"),exist_ok=True)
     open(os.path.join(ROOT,"docs/PRD.md"),"w").write("# PRD summary\n\nPremium Home Improvement & Renovation site per Tahir PRD 1 Jan 2027: palette #26372F/#B88C72/#F8F7F3, Manrope/Inter, mega menu, 13 homepage sections, before-after sliders, filters, search, quote/contact/newsletter forms, SEO schema, sitemap. No fabricated prices/ratings/projects.\n")
     print(f"pages={len(urls)} articles={len(ARTICLES)} services={len(SERVICES)}")
 CSS=r"""
