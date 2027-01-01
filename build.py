@@ -88,6 +88,15 @@ ARTICLES=[
 ("A Calm Home Renovation Timeline, Step by Step","home-renovation-timeline","Remodeling","reno","From first measurements to final snagging, in an order that avoids rework."),
 ("Doors and Windows: Small Changes, Better Light","doors-windows-better-light","Design Inspiration","window","Glazed doors, larger panes and hardware updates that brighten a home."),
 ]
+try:
+    from articles_2027_01_01 import NEW_ARTICLES as _NEW, EXTRA as _EXTRA
+    for _a in _NEW:
+        if _a["slug"] in _EXTRA and _EXTRA[_a["slug"]] not in _a["sections"]:
+            _a["sections"].append(_EXTRA[_a["slug"]])
+except Exception:
+    _NEW=[]
+NEW_BY_SLUG={a["slug"]:a for a in _NEW}
+ARTICLES=[(a["title"],a["slug"],a["cat"],a["img"],a["desc"]) for a in _NEW]+ARTICLES
 def esc(s): return html.escape(s,quote=True)
 def slug_url(section,slug): return f"/{section}/{slug}/"
 MEGA=[("Kitchen",SERVICES[0:6]),("Bathroom",SERVICES[6:12]),("Interior",SERVICES[12:18]),("Exterior & Extensions",SERVICES[18:24])]
@@ -148,7 +157,10 @@ def card(n,s,i,d,section,label="Explore"):
     return f'<article class="card reveal"><a class="card-img" href="{slug_url(section,s)}"><img src="{IMG[i]}" alt="{esc(n)} inspiration" loading="lazy"></a><div class="card-body"><h3><a href="{slug_url(section,s)}">{esc(n)}</a></h3><p>{esc(d)}</p><a class="arrow-link" href="{slug_url(section,s)}">{label} <span>→</span></a></div></article>'
 def article_card(a):
     n,s,cat,i,d=a
-    return f'<article class="card reveal"><a class="card-img" href="/blog/{s}/"><img src="{IMG[i]}" alt="{esc(n)}" loading="lazy"></a><div class="card-body"><span class="tag">{esc(cat)}</span><h3><a href="/blog/{s}/">{esc(n)}</a></h3><p>{esc(d)}</p><p class="meta">Home Improvement &amp; Renovation Editorial · Updated 1 January 2027</p><a class="arrow-link" href="/blog/{s}/">Read More <span>→</span></a></div></article>'
+    _na=NEW_BY_SLUG.get(s)
+    _src=f"/assets/images/{s}-thumbnail.svg" if _na else IMG[i]
+    _alt=_na["alt"] if _na else n
+    return f'<article class="card reveal"><a class="card-img" href="/blog/{s}/"><img src="{_src}" alt="{esc(_alt)}" width="1200" height="675" loading="lazy"></a><div class="card-body"><span class="tag">{esc(cat)}</span><h3><a href="/blog/{s}/">{esc(n)}</a></h3><p>{esc(d)}</p><p class="meta">Home Improvement &amp; Renovation Editorial · Updated 1 January 2027</p><a class="arrow-link" href="/blog/{s}/">Read More <span>→</span></a></div></article>'
 def newsletter():
     return '''<section class="section newsletter"><div class="wrap narrow reveal"><h2>Get Fresh Ideas for a Better Home</h2>
 <p>Receive helpful renovation guides, home improvement inspiration and practical homeowner tips.</p>
@@ -186,7 +198,37 @@ def topic_body(n,section,i,d,related):
 <div class="side-box"><h3>Start your project</h3><p>Tell us about your home and what you want to improve.</p><a class="btn btn-primary" href="/get-a-free-quote/">Get a Free Quote</a>
 <p class="fine">Concept and inspiration imagery. No fabricated projects, ratings or prices.</p></div></aside></div></section>
 <section class="section alt"><div class="wrap"><h2>Related {section.title()}</h2><div class="grid grid-3">{rel}</div></div></section>{cta()}{newsletter()}'''
+
+def rich_article_body(a):
+    na=NEW_BY_SLUG[a[1]]; n,s,cat,i,d=a
+    others=[x for x in ARTICLES if x[1]!=s][:3]
+    rel="".join(article_card(x) for x in others)
+    toc_items="".join(f'<li><a href="#{sid}">{esc(h)}</a></li>' for h,sid,_ in na["sections"])
+    toc_items+='<li><a href="#faqs">Frequently asked questions</a></li>'
+    glance_rows="".join("<tr>"+"".join(f"<td>{esc(c)}</td>" for c in row)+"</tr>" for row in na["glance"])
+    glance_head="".join(f"<th>{esc(h)}</th>" for h in (["At a glance","Detail","Detail"][:len(na["glance"][0])]))
+    sections_html="".join(f'<h2 id="{sid}">{esc(h)}</h2>{body}' for h,sid,body in na["sections"])
+    faq_html="".join(f"<details class='faq'><summary><span>{esc(q)}</span><span class='faq-icon' aria-hidden='true'>+</span></summary><p>{esc(ans)}</p></details>" for q,ans in na["faqs"])
+    schema={"@context":"https://schema.org","@graph":[
+      {"@type":"Article","headline":n,"description":d,"datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Organization","name":BRAND+" Editorial"},"image":BASE+f"/assets/images/{s}-thumbnail.svg","mainEntityOfPage":BASE+f"/blog/{s}/"},
+      {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":ans}} for q,ans in na["faqs"]]},
+      {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"Guides","item":BASE+"/blog/"},{"@type":"ListItem","position":3,"name":n,"item":BASE+f"/blog/{s}/"}]}]}
+    body=f'''<section class="page-hero" style="background-image:linear-gradient(rgba(34,39,34,.62),rgba(34,39,34,.62)),url({IMG[i]})">
+<div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/blog/">Guides</a> / {esc(cat)}</p><h1>{esc(n)}</h1><p>{esc(d)}</p>
+<p class="meta light">Home Improvement &amp; Renovation Editorial \u00b7 Published 1 January 2027 \u00b7 Updated 1 January 2027 \u00b7 United States</p></div></section>
+<section class="section"><div class="wrap narrow prose">
+<div class="quick-answer"><h2>Quick answer</h2><p>{esc(na["quick"])}</p><p class="fine">Locality: United States. Inches first, metric in brackets. Currency is US dollars where money is mentioned, with no invented prices.</p></div>
+<figure class="article-figure"><img src="/assets/images/{s}-thumbnail.svg" alt="{esc(na["alt"])}" width="1200" height="675"><figcaption>Concept illustration for this guide. Not a completed project.</figcaption></figure>
+<details class="toc"><summary><span>Table of Contents</span><span class="toc-arrow" aria-hidden="true">\u25be</span></summary><nav aria-label="Table of contents"><ul>{toc_items}</ul></nav></details>
+<h2>At a glance</h2><div class="table-wrap"><table><thead><tr>{glance_head}</tr></thead><tbody>{glance_rows}</tbody></table></div>
+{sections_html}
+<h2 id="faqs">Frequently asked questions</h2>{faq_html}
+<p class="fine">{esc(na["sources"])}</p>
+<p>Ready to explore options for your home? Browse our <a href="/services/">home improvement services</a> or <a href="/get-a-free-quote/">prepare a quote enquiry</a>. The form prepares a copyable summary only, until a verified inbox is connected.</p>
+</div></section><section class="section alt"><div class="wrap"><h2>Related guides</h2><div class="grid grid-3">{rel}</div></div></section>{cta()}{newsletter()}'''
+    return body,schema
 def article_body(a):
+    if a[1] in NEW_BY_SLUG: return rich_article_body(a)
     n,s,cat,i,d=a
     rel="".join(article_card(x) for x in ARTICLES if x[1]!=s)[:0]
     others=[x for x in ARTICLES if x[1]!=s][:3]
@@ -235,8 +277,8 @@ def homepage():
     for idx,(n,s,i,d) in enumerate(ideas):
         href=f"/ideas/{s}/" if s in [x[1] for x in IDEAS] else f"/services/{s}/"
         idea_cards+=f'<a class="idea-card reveal{" tall" if idx in (0,3) else ""}" href="{href}"><img src="{IMG[i]}" alt="{esc(n)} inspiration" loading="lazy"><span>{esc(n)}</span></a>'
-    guides="".join(article_card(a) for a in ARTICLES[:4])
-    latest="".join(article_card(a) for a in ARTICLES[5:11])
+    guides="".join(article_card(a) for a in ARTICLES[6:10])
+    latest="".join(article_card(a) for a in ARTICLES[:6])
     body=f'''<section class="hero"><img class="hero-img" src="{IMG['hero']}" alt="Premium renovated home exterior in warm evening light" fetchpriority="high">
 <div class="hero-overlay"></div><div class="wrap hero-in"><p class="eyebrow">Home Improvement &amp; Renovation</p>
 <h1>Transform Your House Into the Home You&apos;ve Always Imagined</h1>
@@ -314,7 +356,7 @@ def main():
 <section class="section"><div class="wrap"><div class="grid grid-3">{blog_cards}</div></div></section>{cta()}{newsletter()}''',"interior"))
     for a in ARTICLES:
         body,schema=article_body(a)
-        paths.append(page(f"/blog/{a[1]}/",f"{a[0]} | {BRAND}",a[4],body,a[3],schema))
+        paths.append(page(f"/blog/{a[1]}/",NEW_BY_SLUG[a[1]]["seo"] if a[1] in NEW_BY_SLUG else f"{a[0]} | {BRAND}",a[4],body,a[3],schema))
     paths.append(form_page("/get-a-free-quote/","Get a Free Quote","Tell us about your kitchen, bathroom, flooring, door, window or renovation project.","house","quote"))
     paths.append(form_page("/contact/","Contact Us","Ask a question about home improvement services, guides or your renovation project.","interior2","contact"))
     paths.append(simple("/about/","About Us","A premium home improvement destination for services, inspiration and practical homeowner guidance.","house2",
@@ -338,6 +380,21 @@ def main():
     links="".join(f'<li><a href="{p}">{p}</a></li>' for p in sorted(set(paths)))
     paths.append(simple("/sitemap/","Sitemap","Every page on Home Improvement & Renovation.","plan",f"<ul class='sitemap-list'>{links}</ul>"))
     # assets + meta files
+
+    # unique original SVG thumbnails for 2027-01-01 articles
+    os.makedirs(os.path.join(ROOT,"assets/images"),exist_ok=True)
+    _palettes=[("#26372F","#B88C72"),("#31493D","#D9C8B5"),("#5A4632","#E8DCC8"),("#2F4858","#C9A86A"),("#4A3728","#D9C8B5"),("#26372F","#9DB4A0"),("#6B4F35","#EFE6D8"),("#334155","#C9A86A"),("#3E5641","#E8DCC8"),("#26372F","#B88C72")]
+    for _idx,_na in enumerate(_NEW):
+        _bg,_ac=_palettes[_idx%len(_palettes)]
+        _words=_na["title"].replace(":","").split()
+        _lines=[]; _cur=""
+        for _w in _words:
+            if len(_cur+" "+_w)>26: _lines.append(_cur.strip()); _cur=_w
+            else: _cur+=" "+_w
+        if _cur.strip(): _lines.append(_cur.strip())
+        _text="".join(f'<text x="70" y="{300+_j*58}" font-family="Manrope,Arial,sans-serif" font-size="46" font-weight="800" fill="#FFFFFF">{esc(_ln)}</text>' for _j,_ln in enumerate(_lines[:4]))
+        _svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="{_bg}"/><circle cx="1050" cy="90" r="210" fill="{_ac}" opacity="0.35"/><circle cx="1120" cy="560" r="150" fill="{_ac}" opacity="0.25"/><path d="M70 190 L180 100 L290 190" fill="none" stroke="{_ac}" stroke-width="16" stroke-linecap="round"/><path d="M105 175 V255 H255 V175" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><text x="70" y="95" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="3" fill="{_ac}">{esc(_na["cat"].upper())}</text>{_text}<text x="70" y="610" font-family="Inter,Arial,sans-serif" font-size="28" fill="#E9E2D6">Home Improvement &amp; Renovation \u00b7 Concept illustration</text></svg>'''
+        open(os.path.join(ROOT,"assets/images",_na["slug"]+"-thumbnail.svg"),"w").write(_svg)
     open(os.path.join(ROOT,"assets/style.css"),"w").write(CSS)
     open(os.path.join(ROOT,"assets/app.js"),"w").write(JS)
     open(os.path.join(ROOT,"favicon.svg"),"w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#26372F"/><path d="M14 34 32 18l18 16" fill="none" stroke="#D9C8B5" stroke-width="6" stroke-linecap="round"/><path d="M22 32v16h20V32" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -433,6 +490,11 @@ a{color:var(--primary)}img{max-width:100%;display:block}.wrap{max-width:1240px;m
 .header-actions .btn{display:none}.hero{min-height:78vh}.split-img img{height:330px}.section{padding:54px 0}.idea-grid{grid-template-columns:1fr;grid-auto-rows:220px}
 .sitemap-list{columns:1}.logo-text{font-size:.95rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+.quick-answer{background:#fff;border:1px solid var(--border);border-left:6px solid var(--secondary);border-radius:16px;padding:22px 24px;margin-bottom:26px}.quick-answer h2{font-size:1.35rem;margin-top:0}
+.article-figure{margin:0 0 26px}.article-figure img{width:100%;height:auto;border-radius:18px}.article-figure figcaption{font-size:.86rem;color:#767d76;margin-top:8px}
+.toc{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:22px 0}.toc summary{font-weight:800;color:var(--heading);cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none}.toc summary::-webkit-details-marker{display:none}.toc .toc-arrow{transition:.2s}.toc[open] .toc-arrow{transform:rotate(180deg)}.toc ul{margin:12px 0 4px;padding-left:20px}.toc li{margin:6px 0}
+.prose h2[id]{scroll-margin-top:100px}.table-wrap{overflow-x:auto;margin:18px 0}.prose table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}.prose th,.prose td{padding:11px 13px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.prose th{background:#eef0ea;color:var(--heading)}
+.faq summary{display:flex;justify-content:space-between;gap:14px;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq-icon{font-weight:800;color:var(--secondary);flex-shrink:0}.faq[open] .faq-icon{transform:rotate(45deg)}
 """
 JS=r"""
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
